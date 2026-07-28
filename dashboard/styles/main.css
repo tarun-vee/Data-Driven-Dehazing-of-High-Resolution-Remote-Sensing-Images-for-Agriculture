@@ -1,0 +1,409 @@
+/* ============================================================
+   AgriDehaze Research Dashboard — Global Styles
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Root Variables ─────────────────────────────────────────── */
+:root {
+    --bg-dark:      #0d1117;
+    --bg-card:      #161b22;
+    --bg-card2:     #1c2333;
+    --border:       #30363d;
+    --accent:       #58a6ff;
+    --accent2:      #3fb950;
+    --accent3:      #f78166;
+    --accent4:      #d2a8ff;
+    --text-primary: #FFFFFF;
+    --text-muted:   #E5E7EB;
+    --gradient1:    linear-gradient(135deg, #1a2a4a 0%, #0d1117 100%);
+    --gradient2:    linear-gradient(135deg, #162032 0%, #1a2a4a 100%);
+    --shadow:       0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* ── Base Typography ─────────────────────────────────────────── */
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: var(--text-primary);
+}
+
+/* ── Hide default Streamlit chrome ──────────────────────────── */
+#MainMenu, footer, header { visibility: hidden; }
+.stDeployButton { display: none; }
+
+/* ── App background ─────────────────────────────────────────── */
+.stApp {
+    background: var(--bg-dark);
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────── */
+section[data-testid="stSidebar"] {
+    background: #0b0f16 !important;
+    border-right: 1px solid var(--border);
+}
+
+/* Sidebar Radio Buttons (Navigation) & Nav Defaults */
+section[data-testid="stSidebar"] [data-testid="stSidebarNav"] span,
+section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a,
+section[data-testid="stSidebar"] div[role="radiogroup"] span,
+section[data-testid="stSidebar"] div[role="radiogroup"] p,
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    color: #E5E7EB !important; /* Inactive sidebar text */
+}
+
+/* Target the wrapper for the radio button and nav links */
+section[data-testid="stSidebar"] div[role="radio"],
+section[data-testid="stSidebar"] label[data-baseweb="radio"],
+section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a {
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    margin-bottom: 4px !important;
+    transition: all 0.2s ease !important;
+    border-left: 3px solid transparent !important;
+    cursor: pointer !important;
+}
+
+/* Hover state */
+section[data-testid="stSidebar"] div[role="radio"]:hover,
+section[data-testid="stSidebar"] label[data-baseweb="radio"]:hover,
+section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a:hover {
+    background: rgba(88, 166, 255, 0.15) !important;
+}
+section[data-testid="stSidebar"] div[role="radio"]:hover span,
+section[data-testid="stSidebar"] div[role="radio"]:hover p,
+section[data-testid="stSidebar"] div[role="radio"]:hover label,
+section[data-testid="stSidebar"] label[data-baseweb="radio"]:hover span,
+section[data-testid="stSidebar"] label[data-baseweb="radio"]:hover p,
+section[data-testid="stSidebar"] label[data-baseweb="radio"]:hover label,
+section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a:hover span {
+    color: #FFFFFF !important;
+}
+
+/* Selected state */
+section[data-testid="stSidebar"] div[role="radio"][aria-checked="true"],
+section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked),
+section[data-testid="stSidebar"] [aria-selected="true"] {
+    background: rgba(88, 166, 255, 0.20) !important;
+    border-left: 3px solid #58a6ff !important;
+}
+
+/* Selected text */
+section[data-testid="stSidebar"] div[role="radio"][aria-checked="true"] span,
+section[data-testid="stSidebar"] div[role="radio"][aria-checked="true"] p,
+section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) span,
+section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) p,
+section[data-testid="stSidebar"] [aria-selected="true"] span,
+section[data-testid="stSidebar"] [aria-selected="true"] p {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* System info card in sidebar */
+.sys-card {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.76rem;
+    color: #D1D5DB;
+}
+.sys-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px solid #1f2937;
+}
+.sys-row:last-child { border-bottom: none; }
+.sys-row span:last-child { color: #d1d5db; font-weight: 500; }
+
+/* ── Hero Banner ─────────────────────────────────────────────── */
+.hero-banner {
+    background: linear-gradient(135deg, #0f2027 0%, #1a3a5c 50%, #203a43 100%);
+    border: 1px solid #1e3a5f;
+    border-radius: 16px;
+    padding: 40px 48px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+}
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(88,166,255,0.07) 0%, transparent 70%);
+}
+.hero-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 6px;
+    line-height: 1.2;
+}
+.hero-subtitle {
+    font-size: 1rem;
+    color: #FFFFFF;
+    font-weight: 500;
+    margin: 0 0 16px;
+}
+.hero-meta {
+    font-size: 0.85rem;
+    color: #D1D5DB;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+.hero-badge {
+    display: inline-block;
+    background: rgba(88,166,255,0.12);
+    border: 1px solid rgba(88,166,255,0.25);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin: 2px;
+}
+.hero-badge.green { background:rgba(63,185,80,0.12); border-color:rgba(63,185,80,0.25); color:#3fb950; }
+.hero-badge.purple { background:rgba(210,168,255,0.12); border-color:rgba(210,168,255,0.25); color:#d2a8ff; }
+.hero-badge.orange { background:rgba(247,129,102,0.12); border-color:rgba(247,129,102,0.25); color:#f78166; }
+
+/* ── Stat Cards ──────────────────────────────────────────────── */
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 100%;
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    border-color: #58a6ff44;
+}
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+.stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ── Section Headers ─────────────────────────────────────────── */
+.section-header {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1f2d40;
+    margin: 24px 0 16px;
+}
+.section-icon { margin-right: 8px; }
+
+/* ── Info Cards ──────────────────────────────────────────────── */
+.info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid #58a6ff;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+}
+.info-card.green { border-left-color: #FFFFFF; }
+.info-card.purple { border-left-color: #d2a8ff; }
+.info-card.orange { border-left-color: #f78166; }
+.info-card h4 { margin: 0 0 6px; font-size: 0.92rem; color: #FFFFFF; }
+.info-card p { margin: 0; font-size: 0.82rem; color: #D1D5DB; }
+
+/* ── Metric Row ──────────────────────────────────────────────── */
+.metric-row {
+    display: flex;
+    gap: 16px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+}
+.metric-chip {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    color: #d1d5db;
+}
+.metric-chip strong { color: #FFFFFF; }
+
+/* ── Workflow Steps ──────────────────────────────────────────── */
+.workflow-container {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 16px 0;
+}
+.workflow-step {
+    background: linear-gradient(135deg, #1a2a4a, #1c2333);
+    border: 1px solid #1e3a5f;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #FFFFFF;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.workflow-arrow {
+    color: #FFFFFF;
+    font-size: 1.3rem;
+    padding: 0 6px;
+    flex-shrink: 0;
+}
+
+/* ── Image Compare ───────────────────────────────────────────── */
+.img-compare-label {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #D1D5DB;
+    font-weight: 500;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ── Code Blocks ─────────────────────────────────────────────── */
+code {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.82rem !important;
+    background: #161b22 !important;
+    color: #79c0ff !important;
+    border-radius: 4px !important;
+    padding: 2px 6px !important;
+}
+
+/* ── Streamlit widget overrides ──────────────────────────────── */
+.stButton > button {
+    background: linear-gradient(135deg, #1a3a5c, #0d2137);
+    border: 1px solid #2d6a9f;
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.stButton > button:hover {
+    background: linear-gradient(135deg, #1e4a7a, #1a3a5c);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(88,166,255,0.2);
+}
+.stDownloadButton > button {
+    background: linear-gradient(135deg, #1a3a1c, #0d1f0e);
+    border: 1px solid #2d7a30;
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* Metric widget */
+[data-testid="metric-container"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+}
+
+/* Tab styling */
+.stTabs [data-baseweb="tab-list"] {
+    background: #0b0f16;
+    border-bottom: 1px solid var(--border);
+    gap: 4px;
+}
+.stTabs [data-baseweb="tab"] {
+    border-radius: 6px 6px 0 0;
+    color: var(--text-muted);
+    font-size: 0.87rem;
+}
+.stTabs [aria-selected="true"] {
+    background: var(--bg-card);
+    color: #58a6ff !important;
+}
+
+/* Expander */
+.streamlit-expanderHeader {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    color: #FFFFFF !important;
+}
+.streamlit-expanderContent {
+    color: #F3F4F6 !important;
+}
+
+/* Slider */
+.stSlider [data-baseweb="slider"] {
+    margin-top: 4px;
+}
+
+/* Progress bar */
+.stProgress > div > div { background: #58a6ff; border-radius: 4px; }
+
+/* File uploader */
+.stFileUploader {
+    background: var(--bg-card) !important;
+    border: 1px dashed var(--border) !important;
+    border-radius: 10px !important;
+}
+
+/* selectbox / radio */
+.stSelectbox > div > div {
+    background: var(--bg-card) !important;
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #444; }
+
+/* ── Animations ──────────────────────────────────────────────── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeInUp 0.45s ease both; }
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 6px rgba(88,166,255,0.2); }
+    50%       { box-shadow: 0 0 20px rgba(88,166,255,0.5); }
+}
+.pulse { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+/* Table */
+.dataframe { border-collapse: collapse !important; width: 100%; }
+.dataframe thead th { background: #161b22 !important; color: #FFFFFF !important; font-size: 0.8rem !important; }
+.dataframe tbody tr:nth-child(even) { background: #0d1117 !important; }
+.dataframe tbody td { color: #F3F4F6 !important; font-size: 0.8rem !important; }
+
+/* Metrics Contrast Overrides */
+[data-testid="stMetricLabel"] p {
+    color: #E5E7EB !important;
+}
+[data-testid="stMetricValue"] div {
+    color: #FFFFFF !important;
+}
+/* Ensure expander content text is bright */
+[data-testid="stExpanderDetails"] {
+    color: #F3F4F6 !important;
+}
